@@ -22,6 +22,12 @@ For a new ID, the script appends an entry to the matching array with
 the same fields as app entries. Numeric IDs are stored as numbers when they can
 be represented exactly.
 
+Catalog entries may also set an optional positive integer `position`. Apps and
+partners are ordered by `position` ascending when present; entries without one
+follow positioned entries and retain the default order (new entries first,
+then higher IDs). For example, set `position: 1`, `2`, and `3` to order three
+services explicitly. The icon generator preserves this field on existing entries.
+
 Existing entries retain all fields except their icons. Entries without a
 matching PNG are unchanged. Existing WebP files are ignored. The catalog is
 replaced only after all PNG images have been processed successfully. Running
